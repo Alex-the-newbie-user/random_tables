@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .top {
+            padding:15px;
+            color:antiquewhite;
+            background-color: black;
+        }
+        footer {
+            padding:15px;
+            color:cadetblue;
+            background-color:azure;
+            text-align: center;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex:1;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="top">Alex Tech RUS</header>
+    <main>
+    {% block content %}
+    {% endblock %}
+    </main>
+    <footer>Alex Tech RUS © All Rights Reserved. </footer>
+</body>
+</html>

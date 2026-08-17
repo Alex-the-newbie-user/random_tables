@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        font-family:Arial, Helvetica, sans-serif;
+        flex-direction: column;
+        padding: 15px;
+        background-color: #f0f0f0;
+    }
+    .global {
+        border: 1px solid #ccc;
+        display:flex;
+        flex-direction: row;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        background-color: #f9f9f9;
+    }
+    .title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        text-decoration: none;
+    }
+    .title:hover {
+        text-decoration: underline;
+    }
+    .time_n_speaker {
+        font-size: 16px;
+        color: #666;
+    }
+    .online {
+        font-size: 12px;
+        color: #ffffff;
+        background-color: #00b000;
+        padding: 5px 10px;
+        border-radius: 3px;
+        text-align: left;
+    }
+    .offline {
+        font-size: 14px;
+        color: #000000;
+        background-color: #ffef00;
+        padding: 5px 10px;
+        border-radius: 3px;
+        text-align: center;
+    }
+    .IsOnline {
+        width: 3%;
+        margin: auto;
+        margin-right: 5px;
+        scale: 1.25;
+    }
+    .primaryStuff {
+        width: 97%;
+        flex-direction: column;
+    }
+</style>
+{% for event in event_dicts %}
+<div class="global">
+    <div class="primaryStuff">
+        <a href="/events/{{ event.id }}" class="title">{{ event.title }}</a>
+        <p class="time_n_speaker">🕐{{ event.time }} | 👤{{ event.speaker }}</p>
+    </div>
+    <div class="IsOnline">
+        <p class="{% if event.is_online == True %}online{% else %}offline{% endif %}">
+            {% if event.is_online == True %}
+                Онлайн
+            {% else %}
+                Очно
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

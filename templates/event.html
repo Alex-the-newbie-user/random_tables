@@ -1,0 +1,69 @@
+{% extends "base.html" %} {% block content %}
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    flex-direction: column;
+    padding: 15px;
+    background-color: #f0f0f0;
+  }
+  .event {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    margin-left: 12.5%;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .title_n_status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #007fff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+  .title_n_status h1 {
+    color: #ffffff;
+    font-size: 28px;
+  }
+  .online {
+    font-size: 12px;
+    color: #ffffff;
+    background-color: #00b000;
+    padding: 5px 10px;
+    border-radius: 3px;
+    text-align: left;
+  }
+  .offline {
+    font-size: 14px;
+    color: #000000;
+    background-color: #ffef00;
+    padding: 5px 10px;
+    border-radius: 3px;
+    text-align: center;
+  }
+</style>
+<div class="event">
+  <header class="title_n_status">
+    <h1>{{ sel_event.title }}</h1>
+    <p
+      class="{% if sel_event.is_online == True %}online{% else %}offline{% endif %}"
+    >
+      {% if sel_event.is_online == True %} Онлайн {% else %} Очно {% endif %}
+    </p>
+  </header>
+  <div class="speaker_n_time_n_desc">
+    <div class="speaker_n_time">
+      <p class="time"><b>🕐Время:</b> {{ sel_event.time }}</p>
+      <p class="speaker"><b>👤Спикер:</b> {{ sel_event.speaker }}</p>
+    </div>
+    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 15px 0" />
+    <div class="description">
+      <h2>Описание:</h2>
+      <p class="main_desc">{{ sel_event.description }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
